@@ -1,0 +1,14 @@
+services:
+  monitor:
+    platform: linux/amd64
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: api-monitor-tg-bot:latest
+    env_file:
+      - .env
+    volumes:
+      - ./data:/data
+    restart: unless-stopped
+    stdin_open: true
+    tty: true
